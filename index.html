@@ -104,6 +104,14 @@
   .quick a.warn-link{background:var(--accent-bg);border:1.5px solid var(--accent-line)}
   .quick a.decision-link{background:var(--navy);color:#fff}
   .quick a.today-link{background:var(--accent);color:#fff}
+  .quick a.accident-link{
+    flex:1 1 100%;
+    background:#b42318;color:#fff;
+    border:2px solid #7a271a;
+    font-size:1.02rem;
+    padding:13px 8px;
+  }
+  .quick a.accident-link:active{opacity:.88}
 
   main{padding-top:20px}
   section{margin-bottom:28px;scroll-margin-top:16px}
@@ -459,6 +467,11 @@
     border:1px solid var(--line);border-radius:10px;
     padding:14px;
     display:flex;flex-direction:column;
+    scroll-margin-top:16px;
+  }
+  .sec-block:target{
+    border-color:var(--accent-line);border-width:2.5px;
+    outline:3px solid var(--accent-line);outline-offset:2px;
   }
   .sec-block .zumen-fig h3{font-size:1.08rem}
   .kisei-method{
@@ -587,6 +600,7 @@
 
 <nav class="quick" aria-label="ページ内目次">
   <div class="quick-inner">
+    <a href="#kisei-8" class="accident-link">12月2日 事故箇所⑧の現場図</a>
     <a href="#today" class="today-link">本日の規制</a>
     <a href="#tenki">週間天気</a>
     <a href="#kettei" class="decision-link">決定事項（11月9日）</a>
@@ -1127,7 +1141,7 @@
             </figure>
           </div>
         </div>
-        <div class="sec-block">
+        <div class="sec-block" id="kisei-8">
           <figure class="zumen-fig">
             <h3>規制箇所⑧ ― 12月2日（水）・警備 6名</h3>
             <img class="zumen-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-b64="assets/i23.b64" alt="規制箇所⑧の個別図面（12月2日（水）の凡例と該当区間の路面図）" width="900" height="886" loading="lazy">
@@ -1262,7 +1276,9 @@
         for(var i=0;i<blocks.length;i++){
           var h3 = blocks[i].querySelector('h3');
           if(h3 && h3.textContent.indexOf(headMark)===0){
-            return blocks[i].cloneNode(true);
+            var clone = blocks[i].cloneNode(true);
+            clone.removeAttribute('id');
+            return clone;
           }
         }
         return null;
